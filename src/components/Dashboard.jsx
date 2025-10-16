@@ -1,16 +1,20 @@
 import React from 'react';
 import { AlertCircle, CheckCircle, Search, Package, Users, Link2 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 export default function Dashboard() {
-  const handleLostItemClick = () => {
-    console.log('Navigate to report lost item page');
-    // In your app: navigate('/report-lost');
-  };
+  const navigate = useNavigate();
 
-  const handleFoundItemClick = () => {
-    console.log('Navigate to report found item page');
-    // In your app: navigate('/report-found');
-  };
+  
+
+  // const handleFoundItemClick = () => {
+  //   console.log('Navigate to report found item page');
+  //   // In your app: navigate('/report-found');
+  // };
+  // const handleLostItemClick = () => {
+  //   // console.log('Navigate to report lost item page');
+  //   navigate('/report-lost');
+  // };
 
   const handleBrowseItems = () => {
     console.log('Navigate to browse all items page');
@@ -38,7 +42,7 @@ export default function Dashboard() {
               <h2 className="text-3xl font-bold text-[#070606] mb-3">I Lost Something</h2>
               <p className="text-[#1a1918] mb-6">Report your lost item and let the community help you find it</p>
               <button
-                onClick={handleLostItemClick}
+                onClick={() => navigate('/things-found')}
                 className="w-full bg-[#5a5048] hover:bg-[#8a7a6a] text-white font-semibold py-4 rounded-lg transition transform hover:scale-105 shadow-lg"
               >
                 Report Lost Item
@@ -55,7 +59,7 @@ export default function Dashboard() {
               <h2 className="text-3xl font-bold text-[#070606] mb-3">I Found Something</h2>
               <p className="text-[#1a1918] mb-6">Help someone reunite with their lost belongings</p>
               <button
-                onClick={handleFoundItemClick}
+                onClick={() => navigate('/report-found')}
                 className="w-full bg-[#5a5048] hover:bg-[#8a7a6a] text-white font-semibold py-4 rounded-lg transition transform hover:scale-105 shadow-lg"
               >
                 Report Found Item
